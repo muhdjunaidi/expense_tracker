@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="FlowLedger" />
+  <meta name="apple-mobile-web-app-title" content="Flow" />
   <meta name="theme-color" content="#ffffff" />
-  <title>FlowLedger — Personal Recurring & Monthly Expense Tracker</title>
+  <title>Flow — Personal Recurring & Monthly Expense Tracker</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,93 +84,79 @@
         animation: sheetSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
       }
     }
-
-    /* iOS Safari-safe SVG path transition (no CSS transform/scale that corrupts SVG coordinates) */
-    .donut-arc {
-      transition: opacity 0.18s ease;
-      cursor: pointer;
-    }
-    .donut-arc:active {
-      opacity: 0.85;
-    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-800 min-h-screen flex flex-col">
 
-  <!-- Sticky Top Header (2-Tier on iPhone 15 Pro so nothing ever overflows 393px; single unified bar on Desktop) -->
+  <!-- Compact Single-Row Sticky Header -->
   <header class="safe-header bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 w-full max-w-full">
-    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 lg:py-0 lg:h-16 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 lg:gap-4">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
 
-      <!-- Row 1: Brand on Left + Today & 3-Dots Menu (and Desktop +Add) on Right -->
-      <div class="flex items-center justify-between gap-2 w-full lg:w-auto min-w-0">
-        <!-- Brand -->
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-sm shadow-indigo-200 shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2v-5zm0 0h-4a2 2 0 100 4h4"/>
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <h1 class="font-bold text-base sm:text-lg text-slate-900 leading-tight tracking-tight truncate">FlowLedger</h1>
-            <p class="text-[11px] text-slate-500 font-medium hidden sm:block truncate">Monthly Bills &amp; Savings Tracker</p>
-          </div>
+      <!-- Brand: Flow -->
+      <div class="flex items-center gap-2 min-w-0 shrink-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-sm shadow-indigo-200 shrink-0">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2v-5zm0 0h-4a2 2 0 100 4h4"/>
+          </svg>
         </div>
-
-        <!-- Mobile Right Controls: Today Pill + 3-Dots Menu (100% inside 393px iPhone 15 Pro viewport) -->
-        <div class="flex items-center gap-1.5 shrink-0 lg:hidden">
-          <button id="mobileTodayPillBtn" type="button"
-            class="inline-flex items-center gap-1 px-3 min-h-[38px] text-xs font-semibold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-xl transition-colors active:scale-95">
-            Today
-          </button>
-          <div class="relative" id="mobileSettingsMenuContainer">
-            <button id="mobileSettingsBtn" type="button" aria-label="More Options"
-              class="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl text-slate-600 hover:text-slate-900 bg-slate-100/80 hover:bg-slate-200/70 transition-colors active:scale-95">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/>
-              </svg>
-            </button>
-            <div id="mobileSettingsDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-200/80 py-1.5 z-50">
-              <button id="mobileQuickAddMenuBtn" type="button" class="w-full text-left px-4 py-3 text-xs font-semibold text-indigo-600 hover:bg-indigo-50 flex items-center gap-2.5">
-                <span class="w-2 h-2 rounded-full bg-indigo-600"></span> + Add New Expense
-              </button>
-              <button id="mobileResetSampleBtn" type="button" class="w-full text-left px-4 py-3 text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Load Sample Data
-              </button>
-              <button id="mobileClearAllBtn" type="button" class="w-full text-left px-4 py-3 text-xs font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-2.5">
-                <span class="w-2 h-2 rounded-full bg-rose-500"></span> Clear All Data
-              </button>
-            </div>
-          </div>
+        <div class="min-w-0">
+          <h1 class="font-bold text-base sm:text-lg text-slate-900 leading-tight tracking-tight">Flow</h1>
+          <p class="text-[11px] text-slate-500 font-medium hidden md:block truncate">Monthly Bills &amp; Savings Tracker</p>
         </div>
       </div>
 
-      <!-- Row 2 (Full-width on iPhone 15 Pro, Centered on Desktop): Month / Year Switcher -->
-      <div class="flex items-center justify-between bg-slate-100/90 p-1 rounded-xl border border-slate-200/60 w-full lg:w-auto">
+      <!-- Ultra-Compact Month / Year Switcher ("Dec 26") -->
+      <div class="inline-flex items-center bg-slate-100/90 p-0.5 rounded-lg border border-slate-200/70 shrink-0">
         <button id="prevMonthBtn" type="button" aria-label="Previous Month"
-          class="min-w-[40px] min-h-[38px] flex items-center justify-center rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white transition-all active:scale-95 shrink-0">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-md text-slate-600 hover:text-slate-900 hover:bg-white transition-all active:scale-95">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
           </svg>
         </button>
-        <div class="px-3 sm:px-5 py-1 flex items-center justify-center min-w-0 flex-1 lg:min-w-[175px]">
-          <span id="currentMonthLabel" class="font-bold text-sm sm:text-base text-slate-800 whitespace-nowrap truncate">December 2026</span>
-        </div>
+        <span id="currentMonthLabel" class="px-1.5 sm:px-2.5 text-xs sm:text-sm font-bold text-slate-800 whitespace-nowrap select-none text-center min-w-[54px] sm:min-w-[64px]">Dec 26</span>
         <button id="nextMonthBtn" type="button" aria-label="Next Month"
-          class="min-w-[40px] min-h-[38px] flex items-center justify-center rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white transition-all active:scale-95 shrink-0">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-md text-slate-600 hover:text-slate-900 hover:bg-white transition-all active:scale-95">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
           </svg>
         </button>
       </div>
 
-      <!-- Desktop Right Actions (Hidden on mobile where FAB + Row 1 menu are used) -->
+      <!-- Mobile Right Controls: Today Pill + 3-Dots Menu -->
+      <div class="flex items-center gap-1.5 shrink-0 lg:hidden">
+        <button id="mobileTodayPillBtn" type="button"
+          class="inline-flex items-center px-2.5 h-8 text-xs font-semibold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors active:scale-95">
+          Today
+        </button>
+        <div class="relative" id="mobileSettingsMenuContainer">
+          <button id="mobileSettingsBtn" type="button" aria-label="More Options"
+            class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-600 hover:text-slate-900 bg-slate-100/80 hover:bg-slate-200/70 transition-colors active:scale-95">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/>
+            </svg>
+          </button>
+          <div id="mobileSettingsDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-200/80 py-1.5 z-50">
+            <button id="mobileQuickAddMenuBtn" type="button" class="w-full text-left px-4 py-3 text-xs font-semibold text-indigo-600 hover:bg-indigo-50 flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-indigo-600"></span> + Add New Expense
+            </button>
+            <button id="mobileResetSampleBtn" type="button" class="w-full text-left px-4 py-3 text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Load Sample Data
+            </button>
+            <button id="mobileClearAllBtn" type="button" class="w-full text-left px-4 py-3 text-xs font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-rose-500"></span> Clear All Data
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop Right Actions -->
       <div class="hidden lg:flex items-center gap-2 shrink-0">
         <button id="todayBtn" type="button"
-          class="inline-flex items-center gap-1.5 px-3 min-h-[42px] text-xs font-semibold text-slate-600 hover:text-indigo-600 bg-slate-100 hover:bg-indigo-50 rounded-xl transition-colors">
+          class="inline-flex items-center gap-1.5 px-3 min-h-[40px] text-xs font-semibold text-slate-600 hover:text-indigo-600 bg-slate-100 hover:bg-indigo-50 rounded-xl transition-colors">
           Today
         </button>
         <button id="openAddModalBtn" type="button"
-          class="inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm shadow-indigo-200 transition-all active:scale-95">
+          class="inline-flex items-center justify-center gap-1.5 px-4 min-h-[40px] text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm shadow-indigo-200 transition-all active:scale-95">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
           </svg>
@@ -178,7 +164,7 @@
         </button>
         <div class="relative" id="desktopSettingsMenuContainer">
           <button id="desktopSettingsBtn" type="button" aria-label="More Options"
-            class="min-w-[42px] min-h-[42px] flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors active:scale-95">
+            class="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors active:scale-95">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
               <circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/>
             </svg>
@@ -200,7 +186,7 @@
   <!-- Main Workspace -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5 sm:space-y-6">
 
-    <!-- Top KPI Cards: 2x2 on iPhone 15 Pro, 4-col on Desktop -->
+    <!-- Top KPI Cards: 2x2 on iPhone, 4-col on Desktop -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       <!-- KPI 1: Monthly Income -->
       <div class="bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200/80 shadow-sm min-w-0">
@@ -337,7 +323,7 @@
         </section>
       </div>
 
-      <!-- RIGHT COLUMN (5 cols): Interactive Calendar + Day Details + iOS Safari-Safe SVG Donut Chart -->
+      <!-- RIGHT COLUMN (5 cols): Interactive Calendar + Day Details + Category Bar Chart -->
       <div class="lg:col-span-5 space-y-5 sm:space-y-6 min-w-0">
 
         <!-- Interactive Expense Calendar -->
@@ -387,12 +373,12 @@
           </div>
         </section>
 
-        <!-- Category Spending Breakdown (iOS Safari-Native SVG Path Donut Chart) -->
+        <!-- Category Spending Breakdown (iOS Safari-Safe Horizontal Bar Chart) -->
         <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5">
           <div class="flex items-center justify-between gap-2 mb-4">
             <div class="min-w-0">
               <h2 class="font-bold text-base sm:text-lg text-slate-900">Category Breakdown</h2>
-              <p class="text-xs text-slate-500">Tap slice or row to highlight</p>
+              <p id="barChartSubtitle" class="text-xs text-slate-500">Total spending by category</p>
             </div>
             <div class="bg-slate-100 p-1 rounded-xl flex text-xs font-semibold shrink-0">
               <button id="chartModeAll" type="button" class="min-h-[34px] px-2.5 py-1 rounded-lg bg-white text-slate-800 shadow-xs transition-all">All</button>
@@ -400,11 +386,7 @@
             </div>
           </div>
 
-          <div id="svgChartWrapper" class="flex flex-col items-center justify-center py-2">
-            <!-- Rendered by JS -->
-          </div>
-
-          <div id="categoryLegend" class="mt-3 pt-3 border-t border-slate-100 space-y-1.5 text-xs">
+          <div id="barChartContainer" class="space-y-2.5">
             <!-- Rendered by JS -->
           </div>
         </section>
@@ -413,7 +395,7 @@
     </div>
   </main>
 
-  <!-- Thumb-Friendly Mobile Floating Action Button (+ Add Expense) for iPhone 15 Pro -->
+  <!-- Thumb-Friendly Mobile Floating Action Button (+ Add Expense) -->
   <button id="mobileFabAddBtn" type="button" aria-label="Add New Expense"
     class="mobile-fab lg:hidden fixed z-40 inline-flex items-center gap-2 px-4 py-3.5 rounded-full bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold text-sm shadow-lg shadow-indigo-600/35 border border-indigo-500/40 transition-all">
     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
@@ -428,7 +410,7 @@
     <div id="tooltipItemsList" class="space-y-1.5 text-xs"></div>
   </div>
 
-  <!-- Add / Edit Expense Modal (Bottom Sheet on iPhone 15 Pro, Centered Dialog on Desktop) -->
+  <!-- Add / Edit Expense Modal -->
   <div id="expenseModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-slate-900/50 backdrop-blur-xs">
     <div class="mobile-bottom-sheet safe-bottom-sheet bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
       <!-- iOS Bottom Sheet Handle -->
@@ -561,7 +543,7 @@
     </div>
   </div>
 
-  <!-- Toast Notification (Positioned safely above Mobile FAB on iPhone) -->
+  <!-- Toast Notification -->
   <div id="toastNotification" style="bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));"
     class="fixed left-4 right-4 sm:left-auto sm:right-5 lg:bottom-6 z-50 hidden items-center justify-center sm:justify-start gap-2 bg-slate-900/95 backdrop-blur-md text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-lg border border-slate-700/80">
     <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
@@ -594,11 +576,10 @@
         selectedDay: now.getDate(),
         recurringFilter: 'all',
         chartMode: 'all',
-        activeSliceCategory: null,
+        activeBarCategory: null,
         data: null
       };
 
-      // Safe localStorage wrapper (never crashes in sandboxed iframes or iOS Private Browsing)
       function safeReadStorage() {
         try {
           const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -743,7 +724,6 @@
         safeWriteStorage(state.data);
       }
 
-      // Build unified expense list for the active month
       function getMonthExpenses(year = state.currentYear, month = state.currentMonth) {
         const mKey = getMonthKey(year, month);
         const monthPaidMap = state.data.paidRecords[mKey] || {};
@@ -775,7 +755,6 @@
         };
       }
 
-      // Toast helper
       let toastTimer = null;
       function showToast(msg) {
         const el = document.getElementById('toastNotification');
@@ -789,7 +768,6 @@
         }, 2600);
       }
 
-      // Confirmation dialog helper
       function askConfirmation(title, message, onConfirm) {
         const dialog = document.getElementById('confirmDialog');
         document.getElementById('confirmTitle').textContent = title;
@@ -814,7 +792,6 @@
         cancelBtn.onclick = cleanup;
       }
 
-      // Toggle paid state for recurring or one-time item
       function toggleExpensePaid(id, type) {
         const mKey = getMonthKey();
         if (type === 'recurring') {
@@ -854,15 +831,18 @@
         );
       }
 
-      // Render KPIs & Header Month Label
+      // Render KPIs & Header Month Label ("Dec 26")
       function renderKPIs() {
         const mKey = getMonthKey();
         const monthDate = new Date(state.currentYear, state.currentMonth, 1);
+        const shortMonth = monthDate.toLocaleDateString('en-US', { month: 'short' });
+        const shortYear = String(state.currentYear).slice(-2);
         const fullMonthLabel = monthDate.toLocaleDateString('en-US', {
           month: 'long',
           year: 'numeric'
         });
-        document.getElementById('currentMonthLabel').textContent = fullMonthLabel;
+
+        document.getElementById('currentMonthLabel').textContent = `${shortMonth} ${shortYear}`;
         document.getElementById('onetimeMonthText').textContent = fullMonthLabel;
 
         const income = state.data.monthlyIncomes[mKey] !== undefined
@@ -1217,53 +1197,7 @@
         }).join('');
       }
 
-      // Trigonometric helper for iOS Safari-safe SVG donut arc paths
-      function polarToCartesian(cx, cy, radius, angleInDegrees) {
-        const angleInRadians = ((angleInDegrees - 90) * Math.PI) / 180.0;
-        return {
-          x: cx + radius * Math.cos(angleInRadians),
-          y: cy + radius * Math.sin(angleInRadians)
-        };
-      }
-
-      // Build closed SVG donut ring segment path from startAngle to endAngle
-      function describeDonutSlice(cx, cy, outerRadius, innerRadius, startAngle, endAngle) {
-        const sweep = endAngle - startAngle;
-        // Full circle (single category = 100%) split into two 180-degree arcs so SVG never collapses
-        if (sweep >= 359.99) {
-          const midAngle = startAngle + 180;
-          const p1Out = polarToCartesian(cx, cy, outerRadius, startAngle);
-          const p2Out = polarToCartesian(cx, cy, outerRadius, midAngle);
-          const p1In = polarToCartesian(cx, cy, innerRadius, startAngle);
-          const p2In = polarToCartesian(cx, cy, innerRadius, midAngle);
-
-          return [
-            `M ${p1Out.x.toFixed(3)} ${p1Out.y.toFixed(3)}`,
-            `A ${outerRadius} ${outerRadius} 0 1 1 ${p2Out.x.toFixed(3)} ${p2Out.y.toFixed(3)}`,
-            `A ${outerRadius} ${outerRadius} 0 1 1 ${p1Out.x.toFixed(3)} ${p1Out.y.toFixed(3)}`,
-            `L ${p1In.x.toFixed(3)} ${p1In.y.toFixed(3)}`,
-            `A ${innerRadius} ${innerRadius} 0 1 0 ${p2In.x.toFixed(3)} ${p2In.y.toFixed(3)}`,
-            `A ${innerRadius} ${innerRadius} 0 1 0 ${p1In.x.toFixed(3)} ${p1In.y.toFixed(3)}`,
-            'Z'
-          ].join(' ');
-        }
-
-        const startOuter = polarToCartesian(cx, cy, outerRadius, startAngle);
-        const endOuter = polarToCartesian(cx, cy, outerRadius, endAngle);
-        const endInner = polarToCartesian(cx, cy, innerRadius, endAngle);
-        const startInner = polarToCartesian(cx, cy, innerRadius, startAngle);
-        const largeArcFlag = sweep > 180 ? 1 : 0;
-
-        return [
-          `M ${startOuter.x.toFixed(3)} ${startOuter.y.toFixed(3)}`,
-          `A ${outerRadius} ${outerRadius} 0 ${largeArcFlag} 1 ${endOuter.x.toFixed(3)} ${endOuter.y.toFixed(3)}`,
-          `L ${endInner.x.toFixed(3)} ${endInner.y.toFixed(3)}`,
-          `A ${innerRadius} ${innerRadius} 0 ${largeArcFlag} 0 ${startInner.x.toFixed(3)} ${startInner.y.toFixed(3)}`,
-          'Z'
-        ].join(' ');
-      }
-
-      // Render Interactive SVG Path Donut Chart (100% immune to iOS Safari SVG transform bugs)
+      // Render Pure HTML/CSS Horizontal Bar Chart (100% reliable on iPhone & all browsers)
       function renderCategoryChart() {
         const { all } = getMonthExpenses();
         const filtered = state.chartMode === 'paid' ? all.filter(i => i.isPaid) : all;
@@ -1275,89 +1209,61 @@
 
         const entries = Object.entries(totalsByCat).sort((a, b) => b[1] - a[1]);
         const grandTotal = entries.reduce((sum, [, val]) => sum + val, 0);
+        const maxVal = entries.length > 0 ? entries[0][1] : 0;
 
-        const wrapper = document.getElementById('svgChartWrapper');
-        const legendEl = document.getElementById('categoryLegend');
+        const container = document.getElementById('barChartContainer');
+        const subtitleEl = document.getElementById('barChartSubtitle');
 
         if (entries.length === 0 || grandTotal <= 0) {
-          wrapper.innerHTML = `
+          subtitleEl.textContent = state.chartMode === 'paid' ? 'Paid spending by category' : 'Total spending by category';
+          container.innerHTML = `
             <div class="text-center py-8">
               <div class="w-12 h-12 rounded-full bg-slate-100 mx-auto flex items-center justify-center text-slate-400 mb-2">📊</div>
               <p class="text-xs text-slate-400">No expenses to chart for this filter</p>
             </div>
           `;
-          legendEl.innerHTML = '';
           return;
         }
 
-        // Reset activeSliceCategory if it's no longer in the filtered list
-        if (state.activeSliceCategory && !entries.some(([cat]) => cat === state.activeSliceCategory)) {
-          state.activeSliceCategory = null;
+        if (state.activeBarCategory && !entries.some(([cat]) => cat === state.activeBarCategory)) {
+          state.activeBarCategory = null;
         }
 
-        const size = 220;
-        const cx = 110;
-        const cy = 110;
-        const baseOuterRadius = 90;
-        const activeOuterRadius = 97;
-        const innerRadius = 58;
+        subtitleEl.textContent = `${state.chartMode === 'paid' ? 'Total Paid' : 'Total Planned'}: ${formatCurrency(grandTotal)}`;
 
-        let currentAngle = 0;
-        const slicesSVG = entries.map(([cat, val]) => {
-          const sliceAngle = (val / grandTotal) * 360;
-          const startAngle = currentAngle;
-          const endAngle = currentAngle + sliceAngle;
-          currentAngle = endAngle;
-
+        const barsHTML = entries.map(([cat, val]) => {
           const meta = CATEGORY_META[cat] || CATEGORY_META['Other'];
-          const isActive = state.activeSliceCategory === cat;
-          const outerR = isActive ? activeOuterRadius : baseOuterRadius;
-          const d = describeDonutSlice(cx, cy, outerR, innerRadius, startAngle, endAngle);
-          const strokeAttr = entries.length > 1 ? 'stroke="#ffffff" stroke-width="2"' : '';
-          const opacityAttr = state.activeSliceCategory && !isActive ? 'opacity="0.45"' : 'opacity="1"';
+          const sharePct = Math.round((val / grandTotal) * 100);
+          const barWidthPct = maxVal > 0 ? Math.max(4, Math.round((val / maxVal) * 100)) : 0;
+          const isSelected = state.activeBarCategory === cat;
+          const isDimmed = state.activeBarCategory && !isSelected;
 
-          return `<path class="donut-arc" data-category="${escapeHTML(cat)}" d="${d}" fill="${meta.color}" ${strokeAttr} ${opacityAttr} />`;
-        }).join('');
-
-        const activeEntry = entries.find(([cat]) => cat === state.activeSliceCategory);
-        const centerTitle = activeEntry ? activeEntry[0] : (state.chartMode === 'paid' ? 'Total Paid' : 'Total Planned');
-        const centerAmount = activeEntry ? formatCurrency(activeEntry[1]) : formatCurrency(grandTotal);
-        const centerPct = activeEntry ? `${Math.round((activeEntry[1] / grandTotal) * 100)}% of total` : `${entries.length} ${entries.length === 1 ? 'category' : 'categories'}`;
-
-        wrapper.innerHTML = `
-          <div class="relative w-[220px] h-[220px] flex items-center justify-center mx-auto">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" class="block w-[220px] h-[220px]">
-              ${slicesSVG}
-            </svg>
-            <button type="button" id="donutCenterResetBtn" aria-label="Reset chart selection"
-              class="absolute w-[108px] h-[108px] rounded-full flex flex-col items-center justify-center px-2 text-center bg-transparent focus:outline-none">
-              <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 truncate max-w-[98px]">${escapeHTML(centerTitle)}</span>
-              <span class="text-sm font-extrabold text-slate-900 mt-0.5 truncate max-w-[100px]">${centerAmount}</span>
-              <span class="text-[10px] font-medium text-slate-400 mt-0.5">${centerPct}</span>
-            </button>
-          </div>
-        `;
-
-        legendEl.innerHTML = entries.map(([cat, val]) => {
-          const meta = CATEGORY_META[cat] || CATEGORY_META['Other'];
-          const pct = Math.round((val / grandTotal) * 100);
-          const isActive = state.activeSliceCategory === cat;
           return `
-            <button type="button" data-legend-category="${escapeHTML(cat)}"
-              class="w-full flex items-center justify-between px-2.5 py-2.5 rounded-xl border text-left transition-colors ${
-                isActive ? 'bg-indigo-50/80 border-indigo-300' : 'bg-slate-50/80 border-transparent hover:bg-slate-100'
-              }">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${meta.color}"></span>
-                <span class="truncate font-medium text-slate-700">${escapeHTML(cat)}</span>
+            <button type="button" data-bar-category="${escapeHTML(cat)}"
+              class="w-full text-left p-2.5 rounded-xl border transition-all ${
+                isSelected
+                  ? 'bg-indigo-50/70 border-indigo-300 shadow-xs'
+                  : 'bg-slate-50/70 border-slate-100 hover:bg-slate-100/80'
+              } ${isDimmed ? 'opacity-50' : 'opacity-100'}">
+              <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="text-sm leading-none shrink-0">${meta.emoji}</span>
+                  <span class="font-semibold text-slate-800 truncate">${escapeHTML(cat)}</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="font-bold text-slate-900">${formatCurrency(val)}</span>
+                  <span class="text-[11px] font-semibold text-slate-400 w-9 text-right">${sharePct}%</span>
+                </div>
               </div>
-              <div class="flex items-center gap-2 shrink-0 ml-2">
-                <span class="font-bold text-slate-900">${formatCurrency(val)}</span>
-                <span class="text-[11px] font-semibold text-slate-400 w-8 text-right">${pct}%</span>
+              <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300"
+                  style="width: ${barWidthPct}%; background-color: ${meta.color};"></div>
               </div>
             </button>
           `;
         }).join('');
+
+        container.innerHTML = barsHTML;
       }
 
       function renderAll() {
@@ -1368,7 +1274,6 @@
         renderCategoryChart();
       }
 
-      // Modal State & Open/Close Functions
       function setModalExpenseType(type) {
         document.getElementById('expenseTypeInput').value = type;
         const recBtn = document.getElementById('typeRecurringBtn');
@@ -1450,7 +1355,6 @@
         modal.classList.remove('flex');
       }
 
-      // Calendar Hover Tooltip (Desktop / Pointer Hover only)
       function showTooltipForDay(day, clientX, clientY) {
         if (window.matchMedia('(hover: none)').matches) return;
         const { all } = getMonthExpenses();
@@ -1495,7 +1399,6 @@
         document.getElementById('calendarTooltip').classList.add('hidden');
       }
 
-      // Bootstrapping & Event Delegation
       function init() {
         const daySelect = document.getElementById('expenseDayInput');
         daySelect.innerHTML = '';
@@ -1509,7 +1412,6 @@
         loadState();
         renderAll();
 
-        // Month switcher
         document.getElementById('prevMonthBtn').addEventListener('click', () => {
           state.currentMonth--;
           if (state.currentMonth < 0) {
@@ -1539,7 +1441,6 @@
         document.getElementById('todayBtn').addEventListener('click', jumpToday);
         document.getElementById('mobileTodayPillBtn').addEventListener('click', jumpToday);
 
-        // Income editing
         const incomeInput = document.getElementById('monthlyIncomeInput');
         incomeInput.addEventListener('input', (e) => {
           const val = parseFloat(e.target.value);
@@ -1555,7 +1456,6 @@
           showToast(`Default income set to ${formatCurrency(val)}`);
         });
 
-        // Filters & Chart Modes
         document.getElementById('recurringFilter').addEventListener('change', (e) => {
           state.recurringFilter = e.target.value;
           renderRecurringList();
@@ -1575,7 +1475,6 @@
           renderCategoryChart();
         });
 
-        // Open/Close Modal Buttons (Desktop Header + Mobile FAB + Quick Buttons)
         document.getElementById('openAddModalBtn').addEventListener('click', () => openExpenseModal('recurring'));
         document.getElementById('mobileFabAddBtn').addEventListener('click', () => openExpenseModal('recurring'));
         document.getElementById('mobileQuickAddMenuBtn').addEventListener('click', () => openExpenseModal('recurring'));
@@ -1592,7 +1491,6 @@
         document.getElementById('typeRecurringBtn').addEventListener('click', () => setModalExpenseType('recurring'));
         document.getElementById('typeOnetimeBtn').addEventListener('click', () => setModalExpenseType('onetime'));
 
-        // Save Expense Form Submit
         document.getElementById('expenseForm').addEventListener('submit', (e) => {
           e.preventDefault();
           const editId = document.getElementById('editExpenseId').value;
@@ -1673,7 +1571,6 @@
           showToast(editId ? 'Expense updated ✓' : 'Expense added ✓');
         });
 
-        // Delegated clicks on Recurring List, One-Time List, Selected Day Panel, Calendar, and Donut Chart
         document.addEventListener('click', (e) => {
           const actionBtn = e.target.closest('[data-action]');
           if (actionBtn) {
@@ -1699,23 +1596,14 @@
             return;
           }
 
-          if (e.target.closest('#donutCenterResetBtn')) {
-            if (state.activeSliceCategory !== null) {
-              state.activeSliceCategory = null;
-              renderCategoryChart();
-            }
-            return;
-          }
-
-          const sliceEl = e.target.closest('[data-category], [data-legend-category]');
-          if (sliceEl) {
-            const cat = sliceEl.getAttribute('data-category') || sliceEl.getAttribute('data-legend-category');
-            state.activeSliceCategory = state.activeSliceCategory === cat ? null : cat;
+          const barEl = e.target.closest('[data-bar-category]');
+          if (barEl) {
+            const cat = barEl.getAttribute('data-bar-category');
+            state.activeBarCategory = state.activeBarCategory === cat ? null : cat;
             renderCategoryChart();
           }
         });
 
-        // Calendar hover tooltip delegation
         const calendarGrid = document.getElementById('calendarGrid');
         calendarGrid.addEventListener('mousemove', (e) => {
           const cell = e.target.closest('.cal-day-cell');
@@ -1728,7 +1616,6 @@
         });
         calendarGrid.addEventListener('mouseleave', hideTooltip);
 
-        // Mobile & Desktop Settings dropdown menus
         const mobileDropdown = document.getElementById('mobileSettingsDropdown');
         const desktopDropdown = document.getElementById('desktopSettingsDropdown');
 
